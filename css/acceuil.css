@@ -6,6 +6,7 @@
 
 /* =========================
    1. IMPORTS & VARIABLES
+   Charge les polices et centralise les couleurs, espacements et rayons.
 ========================= */
 
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap');
@@ -59,6 +60,7 @@
 
 /* =========================
    2. RESET & BASE
+   Harmonise les styles du navigateur et définit les règles communes de la page.
 ========================= */
 
 *, *::before, *::after {
@@ -105,6 +107,7 @@ img, svg { display: block; max-width: 100%; }
 
 /* =========================
    3. TYPOGRAPHIE
+   Applique la police et les proportions communes aux titres.
 ========================= */
 
 h1, h2, h3, h4 {
@@ -116,6 +119,7 @@ h1, h2, h3, h4 {
 
 /* =========================
    4. HEADER & NAVIGATION
+   Met en forme l'en-tête fixe, le logo, les liens et le bouton principal.
 ========================= */
 
 .header {
@@ -260,6 +264,7 @@ h1, h2, h3, h4 {
 
 /* =========================
    5. HERO
+   Présente le message d'accueil, ses boutons et son illustration animée.
 ========================= */
 
 .hero {
@@ -534,6 +539,7 @@ h1, h2, h3, h4 {
 
 /* =========================
    6. SECTIONS COMMUNES
+   Définit la largeur, les espacements et les titres partagés entre les sections.
 ========================= */
 
 .section-container {
@@ -572,6 +578,7 @@ h1, h2, h3, h4 {
 
 /* =========================
    7. SECTION À PROPOS
+   Organise la présentation du projet et ses chiffres clés.
 ========================= */
 
 .about {
@@ -631,6 +638,7 @@ h1, h2, h3, h4 {
 
 /* =========================
    8. CATÉGORIES
+   Affiche les trois catégories de métiers sous forme de cartes interactives.
 ========================= */
 
 .categories {
@@ -768,6 +776,7 @@ h1, h2, h3, h4 {
 
 /* =========================
    9. TABLEAU SYNTHÈSE
+   Présente les catégories dans un tableau lisible avec des liens de détail.
 ========================= */
 
 .overview {
@@ -861,6 +870,7 @@ td a:hover {
 
 /* =========================
    10. SOURCES
+   Met en page les liens vers les ressources documentaires.
 ========================= */
 
 .sources {
@@ -932,6 +942,7 @@ td a:hover {
 
 /* =========================
    11. FOOTER
+   Habille le pied de page, les informations légales et le lien de retour en haut.
 ========================= */
 
 .footer {
@@ -992,6 +1003,7 @@ td a:hover {
 
 /* =========================
    12. ANIMATIONS
+   Définit les apparitions progressives et leur décalage sur les cartes.
 ========================= */
 
 @keyframes fade-up {
@@ -1012,6 +1024,7 @@ td a:hover {
 
 /* =========================
    13. RESPONSIVE — TABLET
+   Adapte la mise en page aux écrans intermédiaires.
 ========================= */
 
 @media (max-width: 1024px) {
@@ -1066,6 +1079,7 @@ td a:hover {
 
 /* =========================
    14. RESPONSIVE — MOBILE
+   Simplifie les colonnes, espacements et tailles sur les petits écrans.
 ========================= */
 
 @media (max-width: 640px) {
@@ -1113,6 +1127,7 @@ td a:hover {
 
 /* =========================
    15. ACCESSIBILITÉ
+   Réduit les animations lorsque l'utilisateur préfère limiter les mouvements.
 ========================= */
 
 @media (prefers-reduced-motion: reduce) {
