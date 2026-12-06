@@ -117,7 +117,7 @@ function getClientBucket(request) {
     return bucket;
 }
 
-async function handleChat(request, response) {
+export async function handleChat(request, response) {
     if (request.method !== "POST") {
         sendJson(response, 405, { error: "Méthode non autorisée." });
         return;
@@ -259,17 +259,19 @@ async function handleRequest(request, response) {
     }
 }
 
-const port = Number(process.env.PORT) || 3000;
-const server = http.createServer((request, response) => {
-    handleRequest(request, response).catch(error => {
-        console.error("Request handling failed:", error.message);
-        if (!response.headersSent) sendJson(response, 500, { error: "Erreur interne du serveur. Réessaie." });
-        else response.destroy();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+    const port = Number(process.env.PORT) || 3000;
+    const server = http.createServer((request, response) => {
+        handleRequest(request, response).catch(error => {
+            console.error("Request handling failed:", error.message);
+            if (!response.headersSent) sendJson(response, 500, { error: "Erreur interne du serveur. Réessaie." });
+            else response.destroy();
+        });
     });
-});
 
-server.listen(port, () => {
-    console.log(`AI Futur running at http://localhost:${port}`);
-    if (!apiKey) console.log(`Chatbot non configuré. Ajoute GROQ_API_KEY dans .env pour l'activer.`);
-    else console.log(`Chatbot actif avec le fournisseur ${providerName} (modèle: ${model}).`);
-});
+    server.listen(port, () => {
+        console.log(`AI Futur running at http://localhost:${port}`);
+        if (!apiKey) console.log(`Chatbot non configuré. Ajoute GROQ_API_KEY dans .env pour l'activer.`);
+        else console.log(`Chatbot actif avec le fournisseur ${providerName} (modèle: ${model}).`);
+    });
+}
